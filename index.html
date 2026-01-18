@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array Operations</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="goon">
+        <h1>Operações com Array</h1>
+        <button id="generateBtn">Gerar Array</button>
+    </div>
+    <div id="arrayInfo">
+        <p>Tamanho do array: <span id="size"></span></p>
+        <p>Primeiro elemento: <span id="first"></span></p>
+        <p>Quantidade de elementos: <span id="quantity"></span></p>
+    </div>
+    <div id="stats">
+        <p>Soma: <span id="sum"></span></p>
+        <p>Média: <span id="average"></span></p>
+        <p>Mediana: <span id="median"></span></p>
+        <p>Máximo: <span id="max"></span></p>
+        <p>Mínimo: <span id="min"></span></p>
+        <p>Tem repetidos: <span id="duplicates"></span></p>
+    </div>
+    <div id="actions">
+        <button id="removeBtn">Remover elemento aleatório</button>
+        <button id="shuffleBtn">Embaralhar array</button>
+        <button id="listPairsBtn">Listar em pares</button>
+    </div>
+    <div id="listOutput"></div>
+    <div id="checkNumber">
+        <input type="number" id="numInput" placeholder="Enter a number">
+        <button id="checkBtn">Verificar repetidos</button>
+        <p id="checkResult"></p>
+    </div>
+    <script>
+        let array = [];
+
+        function generateArray() {
+            array = [];
+            for (let i = 0; i < 100; i++) {
+                array.push(Math.floor(Math.random() * 100) + 1);
+            }
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            document.getElementById('size').textContent = array.length;
+            document.getElementById('first').textContent = array.length > 0 ? array[0] : 'N/A';
+            document.getElementById('quantity').textContent = array.length;
+
+            if (array.length > 0) {
+                const sum = array.reduce((a, b) => a + b, 0);
+                const average = sum / array.length;
+                const sorted = [...array].sort((a, b) => a - b);
+                const median = sorted.length % 2 === 0 ? (sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2 : sorted[Math.floor(sorted.length / 2)];
+                const max = Math.max(...array);
+                const min = Math.min(...array);
+                const hasDuplicates = new Set(array).size !== array.length;
+
+                document.getElementById('sum').textContent = sum;
+                document.getElementById('average').textContent = average.toFixed(2);
+                document.getElementById('median').textContent = median;
+                document.getElementById('max').textContent = max;
+                document.getElementById('min').textContent = min;
+                document.getElementById('duplicates').textContent = hasDuplicates ? 'Sim' : 'Não';
+            } else {
+                document.getElementById('sum').textContent = 'N/A';
+                document.getElementById('average').textContent = 'N/A';
+                document.getElementById('median').textContent = 'N/A';
+                document.getElementById('max').textContent = 'N/A';
+                document.getElementById('min').textContent = 'N/A';
+                document.getElementById('duplicates').textContent = 'N/A';
+            }
+        }
+
+        function removeRandom() {
+            if (array.length > 0) {
+                const index = Math.floor(Math.random() * array.length);
+                array.splice(index, 1);
+                updateDisplay();
+            }
+        }
+
+        function shuffleArray() {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            updateDisplay();
+        }
+
+        function listInPairs() {
+            const output = document.getElementById('listOutput');
+            output.innerHTML = '';
+            for (let i = 0; i < array.length; i += 2) {
+                const pair = array.slice(i, i + 2);
+                const p = document.createElement('p');
+                p.textContent = `[${pair.join(', ')}]`;
+                output.appendChild(p);
+            }
+        }
+
+        function checkNumber() {
+            const num = parseInt(document.getElementById('numInput').value);
+            if (isNaN(num)) {
+                document.getElementById('checkResult').textContent = 'Por favor, insira um número válido.';
+                return;
+            }
+            const count = array.filter(x => x === num).length;
+            document.getElementById('checkResult').textContent = count > 0 ? `O número ${num} aparece ${count} vezes.` : `O número ${num} não aparece no array.`;
+        }
+
+        document.getElementById('generateBtn').addEventListener('click', generateArray);
+        document.getElementById('removeBtn').addEventListener('click', removeRandom);
+        document.getElementById('shuffleBtn').addEventListener('click', shuffleArray);
+        document.getElementById('listPairsBtn').addEventListener('click', listInPairs);
+        document.getElementById('checkBtn').addEventListener('click', checkNumber);
+    </script>
+</body>
+</html>
